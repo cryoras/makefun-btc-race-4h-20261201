@@ -76,6 +76,8 @@ class Strategy:
         bars = batch["bars"]
         if not bars:
             return []
+        if bars[0]["symbol"] != "CBBTC":
+            return []
         close = int(bars[0]["c"])
         self.closes.append(close)
         if self.ema is None:
